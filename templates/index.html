@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccessMap – Campus Accessibility Barriers</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+<body>
+<div id="app">
+    <aside id="sidebar">
+        <h1>AccessMap</h1>
+        <p class="subtitle">Campus accessibility barriers reported by students</p>
+
+        <div id="filters">
+            <label for="filter-category">Category</label>
+            <select id="filter-category" multiple>
+                <option value="Elevator">Elevator</option>
+                <option value="Ramp">Ramp</option>
+                <option value="Bathroom">Bathroom</option>
+                <option value="Lighting">Lighting</option>
+                <option value="Construction">Construction</option>
+                <option value="Pathway">Pathway</option>
+                <option value="Door">Door</option>
+            </select>
+
+            <label for="filter-severity">Min severity</label>
+            <input type="range" id="filter-severity" min="1" max="5" value="1">
+            <span id="severity-value">1</span>
+        </div>
+
+        <ul id="point-list"></ul>
+
+        <hr>
+        <h2>Report a barrier</h2>
+        <form id="add-point-form">
+            <label for="point-lat">Latitude</label>
+            <input type="number" step="any" id="point-lat" required>
+            <label for="point-lng">Longitude</label>
+            <input type="number" step="any" id="point-lng" required>
+            <small>Click on the map to set coordinates, or enter manually.</small>
+
+            <label for="point-name">Title</label>
+            <input type="text" id="point-name" required>
+
+            <label for="point-category">Category</label>
+            <select id="point-category" required>
+                <option value="Elevator">Elevator</option>
+                <option value="Ramp">Ramp</option>
+                <option value="Bathroom">Bathroom</option>
+                <option value="Lighting">Lighting</option>
+                <option value="Construction">Construction</option>
+                <option value="Pathway">Pathway</option>
+                <option value="Door">Door</option>
+            </select>
+
+            <label for="point-severity">Severity (1-5)</label>
+            <input type="number" id="point-severity" min="1" max="5" value="3" required>
+
+            <label for="point-description">Description</label>
+            <textarea id="point-description" rows="3"></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+    </aside>
+    <main id="map-container">
+        <div id="map"></div>
+    </main>
+</div>
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
+<!-- idk -->
